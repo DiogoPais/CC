@@ -1,0 +1,67 @@
+import socket
+import time
+from mensagem import Mensagem
+from mission_ser import serialize_message, deserialize_message
+
+timeout = 2
+max_retries = 3
+buffer = 4096
+
+class MissionLinkProtocol:
+    def __init__ (self, ip, port, role="client"):
+        self.socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        self.addr = (ip, port)
+        if role == "server":
+            self.socket.bind(self.addr)
+        else:
+            self.server_addr = (ip, port)
+            self.socket.settimeout(timeout)
+
+    def send(self, mensagem, dest = None):
+        target = dest if dest else self.server_addr
+        mens = serialize_message(mensagem)
+
+        attempt = 0
+        while attempt <= max_retries:
+            try:
+                self.socket.sendto(mens, target)
+                self.socket.settimeout(timeout)
+                data, addr = self.socket.recvfrom(buffer)
+
+                ack_mensagem = deserialize_message(data)
+                if ack_mensagem.tipo == 4 and ack_mensagem.seq == mensagem.seq:
+                    return True
+
+            except socket.timeout:
+                attempt += 1
+            except Exception as e:
+                break
+
+        return False
+
+    def listen_packet(self):
+        try:
+            if self.socket.gettimeout() is not None:
+                self.socket.settimeout(None)
+
+            data, addr = self.socket.recvfrom(buffer)
+            mensagem = deserialize_message(data)
+
+            if mensagem.tipo == 4:
+                return None, addr
+
+            self.send_ack(mensagem.seq, mensagem.rover_id, addr)
+
+            return mensagem, addr
+        except Exception as e:
+            print("Erro na rececao")
+            return None, None
+
+    def send_ack(self, seq, rover_id, addr):
+        timestamp = time.strftime("%d/%m/%Y-%H:%M:%S")
+        ack_msg = Mensagem(tipo=4, rover_id=rover_id, seq=seq, timestamp=timestamp, payload=None)
+        data = serialize_message(ack_msg)
+        self.socket.sendto(data, addr)
+
+    def close(self):
+        self.socket.close()
