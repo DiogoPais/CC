@@ -9,7 +9,7 @@ buffer = 4096
 
 class MissionLinkProtocol:
     def __init__ (self, ip, port, role="client"):
-        self.socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        self.socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         self.addr = (ip, port)
         if role == "server":
             self.socket.bind(self.addr)
