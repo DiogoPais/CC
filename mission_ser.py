@@ -33,7 +33,6 @@ def serialize_missao(m: Missao):
 
     # strings
     data.extend(serialize_str(m.misson_id))
-    data.extend(serialize_str(m.rover_id))
 
     # coordenadas
     x, y = m.coordenadas
@@ -57,7 +56,6 @@ def deserialize_missao(data, offset=0):
     tipo = data[offset]; offset += 1
 
     mission_id, offset = deserialize_str(data, offset)
-    rover_id, offset = deserialize_str(data, offset)
 
     x = bytes_to_int(data[offset:offset+2]); offset += 2
     y = bytes_to_int(data[offset:offset+2]); offset += 2
@@ -67,14 +65,14 @@ def deserialize_missao(data, offset=0):
 
     if tipo == 0:  # Coleta
         tipo_amostra, offset = deserialize_str(data, offset)
-        m = ColetaAmostras(mission_id, rover_id, (x, y), tempo_limite, update_interval, tipo_amostra)
+        m = ColetaAmostras(mission_id, (x, y), tempo_limite, update_interval, tipo_amostra)
 
     elif tipo == 1:  # Imagens
         max_fotos = bytes_to_int(data[offset:offset+2]); offset += 2
-        m = CapturaImagens(mission_id, rover_id, (x, y), tempo_limite, update_interval, max_fotos)
+        m = CapturaImagens(mission_id, (x, y), tempo_limite, update_interval, max_fotos)
 
     elif tipo == 2:  # Ambiental
-        m = AnaliseAmbiental(mission_id, rover_id, (x, y), tempo_limite, update_interval)
+        m = AnaliseAmbiental(mission_id, (x, y), tempo_limite, update_interval)
 
 
     return m, offset

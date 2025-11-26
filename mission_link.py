@@ -5,7 +5,7 @@ from mission_ser import serialize_message, deserialize_message
 
 timeout = 2
 max_retries = 3
-buffer = 4096
+buffer = 100000
 
 class MissionLinkProtocol:
     def __init__ (self, ip, port, role="client"):
@@ -54,7 +54,7 @@ class MissionLinkProtocol:
 
             return mensagem, addr
         except Exception as e:
-            print("Erro na rececao")
+            print(f"Erro na rececao {e}")
             return None, None
 
     def send_ack(self, seq, rover_id, addr):
