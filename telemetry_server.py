@@ -57,5 +57,4 @@ def start_telemetry_server(host="0.0.0.0", port=9000):
 
 
 if __name__ == "__main__":
-    # Permite testar o servidor isoladamente se necessário
     start_telemetry_server()
