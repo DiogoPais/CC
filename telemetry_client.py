@@ -1,28 +1,29 @@
 import socket
 import time
-import random
+from estado_rovers import EstadoRover
+from mission_ser import serialize_telemetria
 
-ROVER_ID = "R-01"
 
-def main():
-    HOST = "10.0.1.10"
-    PORT = 9000
-
-    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    s.connect((HOST, PORT))
-
-    print("[ROVER] Conectado ao servidor de telemetria")
+def run_telemetria_loop(rover: EstadoRover, ip_nave, porta_tcp):
+    print("[TCP] A iniciar serviço de telemetria...")
 
     while True:
-        x = random.randint(0, 100)
-        y = random.randint(0, 100)
-        estado = random.choice(["em_missao", "idle", "erro"])
+        s = None
+        try:
+            s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            s.settimeout(5)
+            s.connect((ip_nave, porta_tcp))
+            print(f"[TCP] Conectado à Nave {ip_nave}:{porta_tcp}")
 
-        msg = f"{ROVER_ID},{x},{y},{estado}"
-        s.send(msg.encode())
+            while True:
+                tele = rover.get_telemetria()
 
-        print("[ENVIADO]", msg)
-        time.sleep(2)
+                packet = serialize_telemetria(tele)
+                s.sendall(packet)
 
-if __name__ == "__main__":
-    main()
+                time.sleep(2)
+
+        except Exception as e:
+            print(f"[TCP] Ligação perdida ou falha: {e}. Reconectando em 5s...")
+            if s: s.close()
+            time.sleep(5)

@@ -1,4 +1,5 @@
 from mensagem import Mensagem
+from telemetria import Telemetria
 from missons import Missao, ColetaAmostras, CapturaImagens, AnaliseAmbiental
 from update import UpdateAmostras, UpdateImagens, UpdateAmbiental
 from final import FinalAmostras, FinalImagens, FinalAmbiental
@@ -282,3 +283,59 @@ def deserialize_message(buf: bytes):
         payload = None
 
     return Mensagem(tipo, rover_id, seq, timestamp, payload)
+
+
+def serialize_telemetria(t: Telemetria):
+    data = []
+
+    data.extend(serialize_str(t.rover_id))
+
+    data.extend(serialize_str(t.timestamp))
+
+    x, y = t.coordenadas
+    data.extend(int_to_bytes(int(x), 2))
+    data.extend(int_to_bytes(int(y), 2))
+
+    data.append(int(t.bateria))
+
+    vel_int = int(t.velocidade * 100)
+    data.extend(int_to_bytes(vel_int, 2))
+
+    temp_int = int(t.temperatura * 100)
+    data.extend(int_to_bytes(temp_int, 2))
+
+    data.extend(serialize_str(t.estado))
+
+    return bytes(data)
+
+
+def deserialize_telemetria(data):
+
+    if isinstance(data, bytes):
+        data = list(data)
+
+    offset = 0
+
+    rover_id, offset = deserialize_str(data, offset)
+
+    timestamp, offset = deserialize_str(data, offset)
+
+    x = bytes_to_int(data[offset:offset + 2])
+    offset += 2
+    y = bytes_to_int(data[offset:offset + 2])
+    offset += 2
+
+    bateria = data[offset]
+    offset += 1
+
+    vel_int = bytes_to_int(data[offset:offset + 2])
+    offset += 2
+    velocidade = vel_int / 100.0
+
+    temp_int = bytes_to_int(data[offset:offset + 2])
+    offset += 2
+    temperatura = temp_int / 100.0
+
+    estado, offset = deserialize_str(data, offset)
+
+    return Telemetria(rover_id, timestamp, (x, y), bateria, velocidade, temperatura, estado)

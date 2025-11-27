@@ -1,11 +1,12 @@
 import socket
 import threading
+from mission_ser import deserialize_telemetria
 
-# Guarda o estado de todos os rovers
 telemetry_state = {}
 
+
 def handle_rover(conn, addr):
-    print(f"[CONEXÃO] Rover ligado: {addr}")
+    print(f"[TCP] Nova conexão de telemetria: {addr}")
 
     while True:
         try:
@@ -13,38 +14,48 @@ def handle_rover(conn, addr):
             if not data:
                 break
 
-            msg = data.decode()
-            rover_id, x, y, estado = msg.split(",")
+            tele = deserialize_telemetria(data)
 
-            telemetry_state[rover_id] = {
-                "pos": (int(x), int(y)),
-                "estado": estado
+            telemetry_state[tele.rover_id] = {
+                "timestamp": tele.timestamp,
+                "bateria": tele.bateria,
+                "pos": tele.coordenadas,
+                "velocidade": tele.velocidade,
+                "temp": tele.temperatura,
+                "estado": tele.estado
             }
 
-            print(f"[TELEMETRIA] {telemetry_state[rover_id]}")
+            print(f"[TELEMETRIA] {tele.rover_id} | Bat: {tele.bateria}% | "
+                  f"Pos: {tele.coordenadas} | Estado: {tele.estado}")
 
         except Exception as e:
-            print("Erro:", e)
+            print(f"[TCP] Erro com {addr}: {e}")
             break
 
-    print(f"[DESCONECTADO] Rover {addr}")
+    print(f"[TCP] Desconectado: {addr}")
     conn.close()
 
 
-def main():
-    HOST = "0.0.0.0"
-    PORT = 9000  # porta de telemetria
+def start_telemetry_server(host="0.0.0.0", port=9000):
+    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    try:
+        server.bind((host, port))
+        server.listen(5)
+        print(f"[SERVIDOR TCP] TelemetryStream a ouvir na porta {port}...")
 
-    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    s.bind((HOST, PORT))
-    s.listen(5)
+        while True:
+            conn, addr = server.accept()
+            # Cria uma thread para cada Rover que se conectar
+            thread = threading.Thread(target=handle_rover, args=(conn, addr))
+            thread.daemon = True
+            thread.start()
 
-    print(f"[SERVIDOR] TelemetryStream a correr na porta {PORT}...")
+    except Exception as e:
+        print(f"[SERVIDOR TCP] Erro fatal: {e}")
+    finally:
+        server.close()
 
-    while True:
-        conn, addr = s.accept()
-        thread = threading.Thread(target=handle_rover, args=(conn, addr))
-        thread.start()
 
 if __name__ == "__main__":
-    main()
+    # Permite testar o servidor isoladamente se necessário
+    start_telemetry_server()
