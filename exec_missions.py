@@ -132,3 +132,4 @@ def exec_analise(missao, rover, ml):
     final = FinalAmbiental(missao.misson_id, temperatura, pressao, humidade)
     msg_final = Mensagem(2, rover.id, seq, time.strftime("%d/%m/%Y %H:%M:%S"), final)
     ml.send(msg_final)
+    rover.estado = "idle"
