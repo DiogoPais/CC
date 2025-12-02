@@ -151,7 +151,11 @@ def serialize_final(f):
         data.extend(serialize_str(f.mission_id))
         imgs = f.imagens
         data.append(len(imgs))
+
         for img in imgs:
+            if isinstance(img, str):
+                img = [ord(c) for c in img]
+
             data.extend(int_to_bytes(len(img), 2))
             data.extend(img)
 
