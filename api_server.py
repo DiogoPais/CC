@@ -1,48 +1,72 @@
-from flask import Flask, jsonify
+import json
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from telemetry_server import telemetry_state
 from mission_store import mission_state
 
-app = Flask(__name__)
+HOST = "10.0.1.10"
+PORT = 8000
 
-@app.get("/telemetry")
-def get_telemetry():
-    return jsonify(telemetry_state)
+class SimpleAPI(BaseHTTPRequestHandler):
 
-@app.get("/rovers")
-def get_rovers():
-    rovers = []
-    for rover_id, state in telemetry_state.items():
-        rovers.append({
-            "rover_id": rover_id,
-            "pos": state.get("pos"),
-            "estado": state.get("estado")
-        })
-    return jsonify(rovers)
+    def _send_json(self, data, code=200):
+        data_bytes = json.dumps(data).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data_bytes)))
+        self.end_headers()
+        self.wfile.write(data_bytes)
 
-@app.get("/missions")
-def get_missions():
-    mission_list = []
-    for data in mission_state.values():
-        mission_list.append({
-            "mission_id": data["mission_id"],
-            "rover_id": data["rover_id"],
-            "type": data["type"],
-            "status": data["status"],
-            "target_coords": data["target_coords"],
-            "updates_count": len(data["updates"])
-        })
-    return jsonify(mission_list)
+    def do_GET(self):
+        path = self.path
 
-@app.get("/missions/<mission_id>")
-def get_mission_detail(mission_id):
-    mission = mission_state.get(mission_id)
-    if mission is None:
-        return jsonify({"error": f"Missão '{mission_id}' não encontrada."}), 404
-    return jsonify(mission)
+        # /ping
+        if path == "/ping":
+            return self._send_json({"status": "ok"})
 
-@app.get("/ping")
-def ping():
-    return {"status": "ok"}
+        # /telemetry
+        elif path == "/telemetry":
+            return self._send_json(telemetry_state)
+
+        # /rovers
+        elif path == "/rovers":
+            rovers = []
+            for rover_id, state in telemetry_state.items():
+                rovers.append({
+                    "rover_id": rover_id,
+                    "pos": state.get("pos"),
+                    "estado": state.get("estado")
+                })
+            return self._send_json(rovers)
+
+        # /missions
+        elif path == "/missions":
+            missions = []
+            for data in mission_state.values():
+                missions.append({
+                    "mission_id": data["mission_id"],
+                    "rover_id": data["rover_id"],
+                    "type": data["type"],
+                    "status": data["status"],
+                    "target_coords": data["target_coords"],
+                    "updates_count": len(data["updates"])
+                })
+            return self._send_json(missions)
+
+        # /missions/<id>
+        elif path.startswith("/missions/"):
+            mid = path.split("/")[-1]
+            mission = mission_state.get(mid)
+
+            if mission is None:
+                return self._send_json({"error": "Missão não encontrada"}, 404)
+
+            return self._send_json(mission)
+
+        else:
+            return self._send_json({"error": "endpoint não existe"}, 404)
+
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8000)
+    print(f"[API] Servidor HTTP a correr em {HOST}:{PORT}")
+    server = HTTPServer((HOST, PORT), SimpleAPI)
+    server.serve_forever()
