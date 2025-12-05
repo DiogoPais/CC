@@ -3,7 +3,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from telemetry_server import telemetry_state
 from mission_store import mission_state
 
-HOST = "10.0.1.10"
+HOST = "10.0.6.10"
 PORT = 8000
 
 class SimpleAPI(BaseHTTPRequestHandler):

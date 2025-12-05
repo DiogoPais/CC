@@ -14,8 +14,12 @@ def handle_rover(conn, addr):
             if not data:
                 break
 
-            tele = deserialize_telemetria(data)
-
+            try:
+                tele = deserialize_telemetria(data)
+            except Exception as e:
+                print(f"[TELEMETRIA] Pacote inválido de {addr}: {e}")
+                continue  # não guardar lixo
+            
             telemetry_state[tele.rover_id] = {
                 "timestamp": tele.timestamp,
                 "bateria": tele.bateria,
@@ -25,8 +29,8 @@ def handle_rover(conn, addr):
                 "estado": tele.estado
             }
 
-            print(f"[TELEMETRIA] {tele.rover_id} | Bat: {tele.bateria}% | "
-                  f"Pos: {tele.coordenadas} | Estado: {tele.estado}")
+            print(f"[TELEMETRIA] {tele.rover_id} | Bat: {tele.bateria}% "
+                  f"| Pos: {tele.coordenadas} | Estado: {tele.estado}")
 
         except Exception as e:
             print(f"[TCP] Erro com {addr}: {e}")
@@ -34,6 +38,7 @@ def handle_rover(conn, addr):
 
     print(f"[TCP] Desconectado: {addr}")
     conn.close()
+
 
 
 def start_telemetry_server(host="0.0.0.0", port=9000):
