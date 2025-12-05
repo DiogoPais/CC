@@ -14,6 +14,12 @@ class EstadoRover:
         self.estado = "idle"
         self.lock = threading.Lock()
 
+    def consumir_bateria(self):
+        with self.lock:
+            if self.bateria > 0:
+                self.bateria -= 0.05
+                if self.bateria < 0: self.bateria = 0
+
     def update(self, x, y, vel, custo_bateria, custo_temperatura):
         with self.lock:
             self.x = x
