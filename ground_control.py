@@ -2,12 +2,12 @@ import requests
 import time
 import os
 
-NAVEMA_IP = "10.0.1.10"   # muda para o IP da tua Nave-Mãe no CORE
-PORT = 8000               # porta usada pela tua API Flask
+NAVEMA_IP = "10.0.6.10"   # IP REAL da Nave-Mãe no CORE
+PORT = 8000
 BASE = f"http://{NAVEMA_IP}:{PORT}"
 
 def clear():
-    os.system("clear" if os.name != "nt" else "cls")
+    print("\033[2J\033[H", end="")  # Limpa sem precisar do TERM
 
 def fetch(path):
     try:
@@ -59,15 +59,15 @@ def main():
         telemetry = fetch("/telemetry")
         missions = fetch("/missions")
 
-        if "error" in str(rovers):
-            print("Erro ao contactar Nave-Mãe. A tentar novamente...")
+        if isinstance(rovers, dict) and "error" in rovers:
+            print(f"Erro ao contactar Nave-Mãe: {rovers['error']}")
         else:
             show_rovers(rovers)
 
-        if "error" not in str(telemetry):
+        if not isinstance(telemetry, dict) or "error" not in telemetry:
             show_telemetry(telemetry)
 
-        if "error" not in str(missions):
+        if not isinstance(missions, dict) or "error" not in missions:
             show_missions(missions)
 
         print("\n(Atualização automática a cada 2 segundos)")
