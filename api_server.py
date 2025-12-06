@@ -1,7 +1,7 @@
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from telemetry_server import telemetry_state
-from mission_store import mission_state
+from este.Comunicacao.Telemetria.telemetry_server import telemetry_state
+from este.Comunicacao.mission_store import mission_state
 
 HOST = "10.0.6.10"
 PORT = 8000

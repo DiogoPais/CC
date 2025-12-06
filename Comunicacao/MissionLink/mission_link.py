@@ -1,7 +1,7 @@
 import socket
 import time
-from mensagem import Mensagem
-from mission_ser import serialize_message, deserialize_message
+from este.Comunicacao.Mensagens.mensagem import Mensagem
+from este.Comunicacao.Mensagens.serializer import serialize_message, deserialize_message
 
 timeout = 2
 max_retries = 3

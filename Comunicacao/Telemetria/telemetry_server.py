@@ -1,11 +1,10 @@
 import socket
 import threading
-from mission_ser import deserialize_telemetria
-
-telemetry_state = {}
+from este.Comunicacao.Mensagens.serializer import deserialize_telemetria
 
 
-def handle_rover(conn, addr):
+
+def handle_rover(conn, addr, estado):
     print(f"[TCP] Nova conexão de telemetria: {addr}")
 
     while True:
@@ -18,16 +17,9 @@ def handle_rover(conn, addr):
                 tele = deserialize_telemetria(data)
             except Exception as e:
                 print(f"[TELEMETRIA] Pacote inválido de {addr}: {e}")
-                continue  # não guardar lixo
+                continue
             
-            telemetry_state[tele.rover_id] = {
-                "timestamp": tele.timestamp,
-                "bateria": tele.bateria,
-                "pos": tele.coordenadas,
-                "velocidade": tele.velocidade,
-                "temp": tele.temperatura,
-                "estado": tele.estado
-            }
+            estado[tele.rover_id] = tele
 
             print(f"[TELEMETRIA] {tele.rover_id} | Bat: {tele.bateria}% "
                   f"| Pos: {tele.coordenadas} | Estado: {tele.estado}")
@@ -41,7 +33,7 @@ def handle_rover(conn, addr):
 
 
 
-def start_telemetry_server(host="0.0.0.0", port=9000):
+def start_telemetry_server(estado, host, port):
     server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     try:
         server.bind((host, port))
@@ -50,8 +42,7 @@ def start_telemetry_server(host="0.0.0.0", port=9000):
 
         while True:
             conn, addr = server.accept()
-            # Cria uma thread para cada Rover que se conectar
-            thread = threading.Thread(target=handle_rover, args=(conn, addr))
+            thread = threading.Thread(target=handle_rover, args=(conn, addr, estado))
             thread.daemon = True
             thread.start()
 
@@ -60,6 +51,3 @@ def start_telemetry_server(host="0.0.0.0", port=9000):
     finally:
         server.close()
 
-
-if __name__ == "__main__":
-    start_telemetry_server()

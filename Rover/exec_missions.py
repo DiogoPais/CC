@@ -1,11 +1,11 @@
 import time
 import random
 import math
-from missons import *
-from update import *
-from final import *
-from mission_ser import *
-from mensagem import Mensagem
+from este.Comunicacao.Mensagens.missons import *
+from este.Comunicacao.Mensagens.update import *
+from este.Comunicacao.Mensagens.final import *
+from este.Comunicacao.Mensagens.serializer import *
+from este.Comunicacao.Mensagens.mensagem import Mensagem
 
 
 def exec_coleta(missao, rover, ml):

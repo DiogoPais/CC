@@ -1,0 +1,786 @@
+{
+    "M-AM-01": {
+        "mission_id": "M-AM-01",
+        "rover_id": "R-12",
+        "type": "AnaliseAmbiental",
+        "status": "Completed",
+        "start_time": "06/12/2025-18:17:33",
+        "target_coords": [
+            10,
+            20
+        ],
+        "updates": [
+            {
+                "timestamp": "06/12/2025 18:17:38",
+                "kind": "UpdateAmbiental",
+                "temperatura": 22,
+                "pressao": 1012,
+                "umidade": 51,
+                "pos": [
+                    10,
+                    20
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:17:43",
+                "kind": "UpdateAmbiental",
+                "temperatura": 22,
+                "pressao": 1012,
+                "umidade": 51,
+                "pos": [
+                    10,
+                    20
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:17:48",
+                "kind": "UpdateAmbiental",
+                "temperatura": 22,
+                "pressao": 1012,
+                "umidade": 51,
+                "pos": [
+                    10,
+                    20
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:17:53",
+                "kind": "UpdateAmbiental",
+                "temperatura": 22,
+                "pressao": 1012,
+                "umidade": 51,
+                "pos": [
+                    10,
+                    20
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:17:58",
+                "kind": "UpdateAmbiental",
+                "temperatura": 22,
+                "pressao": 1012,
+                "umidade": 51,
+                "pos": [
+                    10,
+                    20
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:18:03",
+                "kind": "UpdateAmbiental",
+                "temperatura": 22,
+                "pressao": 1012,
+                "umidade": 51,
+                "pos": [
+                    10,
+                    20
+                ]
+            }
+        ],
+        "final_result": {
+            "timestamp": "06/12/2025 18:18:03",
+            "kind": "FinalAmbiental",
+            "log_temperatura": [
+                22,
+                22,
+                22,
+                22,
+                22,
+                22
+            ],
+            "log_pressao": [
+                1012,
+                1012,
+                1012,
+                1012,
+                1012,
+                1012
+            ],
+            "log_umidade": [
+                51,
+                51,
+                51,
+                51,
+                51,
+                51
+            ]
+        },
+        "end_time": "06/12/2025 18:18:03"
+    },
+    "M-FT-02": {
+        "mission_id": "M-FT-02",
+        "rover_id": "R-11",
+        "type": "CapturaImagens",
+        "status": "Completed",
+        "start_time": "06/12/2025-18:17:36",
+        "target_coords": [
+            5,
+            5
+        ],
+        "updates": [
+            {
+                "timestamp": "06/12/2025 18:17:46",
+                "kind": "UpdateImagens",
+                "nr_imagens": 1,
+                "pos": [
+                    5,
+                    5
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:17:58",
+                "kind": "UpdateImagens",
+                "nr_imagens": 3,
+                "pos": [
+                    5,
+                    5
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:18:08",
+                "kind": "UpdateImagens",
+                "nr_imagens": 3,
+                "pos": [
+                    5,
+                    5
+                ]
+            }
+        ],
+        "final_result": {
+            "timestamp": "06/12/2025 18:18:16",
+            "kind": "FinalImagens",
+            "total_fotos": 3,
+            "ficheiros_imagens": [
+                "M-FT-02_foto_1.png",
+                "M-FT-02_foto_2.png",
+                "M-FT-02_foto_3.png"
+            ]
+        },
+        "end_time": "06/12/2025 18:18:16"
+    },
+    "M-CL-03": {
+        "mission_id": "M-CL-03",
+        "rover_id": "R-12",
+        "type": "ColetaAmostras",
+        "status": "Completed",
+        "start_time": "06/12/2025-18:18:03",
+        "target_coords": [
+            15,
+            15
+        ],
+        "updates": [
+            {
+                "timestamp": "06/12/2025 18:18:08",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 1,
+                "pos": [
+                    15,
+                    15
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:18:13",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 4,
+                "pos": [
+                    15,
+                    15
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:18:18",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 6,
+                "pos": [
+                    15,
+                    15
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:18:23",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 11,
+                "pos": [
+                    15,
+                    15
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:18:28",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 14,
+                "pos": [
+                    15,
+                    15
+                ]
+            }
+        ],
+        "final_result": {
+            "timestamp": "06/12/2025 18:18:28",
+            "kind": "FinalAmostras",
+            "total_amostras": 14
+        },
+        "end_time": "06/12/2025 18:18:28"
+    },
+    "M-RND-001": {
+        "mission_id": "M-RND-001",
+        "rover_id": "R-11",
+        "type": "AnaliseAmbiental",
+        "status": "Completed",
+        "start_time": "06/12/2025-18:18:16",
+        "target_coords": [
+            14,
+            20
+        ],
+        "updates": [
+            {
+                "timestamp": "06/12/2025 18:18:21",
+                "kind": "UpdateAmbiental",
+                "temperatura": 22,
+                "pressao": 1012,
+                "umidade": 51,
+                "pos": [
+                    14,
+                    20
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:18:26",
+                "kind": "UpdateAmbiental",
+                "temperatura": 22,
+                "pressao": 1012,
+                "umidade": 52,
+                "pos": [
+                    14,
+                    20
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:18:31",
+                "kind": "UpdateAmbiental",
+                "temperatura": 22,
+                "pressao": 1012,
+                "umidade": 52,
+                "pos": [
+                    14,
+                    20
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:18:36",
+                "kind": "UpdateAmbiental",
+                "temperatura": 22,
+                "pressao": 1012,
+                "umidade": 51,
+                "pos": [
+                    14,
+                    20
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:18:41",
+                "kind": "UpdateAmbiental",
+                "temperatura": 22,
+                "pressao": 1012,
+                "umidade": 52,
+                "pos": [
+                    14,
+                    20
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:18:46",
+                "kind": "UpdateAmbiental",
+                "temperatura": 22,
+                "pressao": 1012,
+                "umidade": 51,
+                "pos": [
+                    14,
+                    20
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:18:51",
+                "kind": "UpdateAmbiental",
+                "temperatura": 22,
+                "pressao": 1012,
+                "umidade": 51,
+                "pos": [
+                    14,
+                    20
+                ]
+            }
+        ],
+        "final_result": {
+            "timestamp": "06/12/2025 18:18:55",
+            "kind": "FinalAmbiental",
+            "log_temperatura": [
+                22,
+                22,
+                22,
+                22,
+                22,
+                22,
+                22
+            ],
+            "log_pressao": [
+                1012,
+                1012,
+                1012,
+                1012,
+                1012,
+                1012,
+                1012
+            ],
+            "log_umidade": [
+                51,
+                52,
+                52,
+                51,
+                52,
+                51,
+                51
+            ]
+        },
+        "end_time": "06/12/2025 18:18:55"
+    },
+    "M-RND-002": {
+        "mission_id": "M-RND-002",
+        "rover_id": "R-11",
+        "type": "CapturaImagens",
+        "status": "Completed",
+        "start_time": "06/12/2025-18:18:55",
+        "target_coords": [
+            6,
+            37
+        ],
+        "updates": [
+            {
+                "timestamp": "06/12/2025 18:19:00",
+                "kind": "UpdateImagens",
+                "nr_imagens": 0,
+                "pos": [
+                    6,
+                    37
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:19:05",
+                "kind": "UpdateImagens",
+                "nr_imagens": 1,
+                "pos": [
+                    6,
+                    37
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:19:11",
+                "kind": "UpdateImagens",
+                "nr_imagens": 2,
+                "pos": [
+                    6,
+                    37
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:19:17",
+                "kind": "UpdateImagens",
+                "nr_imagens": 3,
+                "pos": [
+                    6,
+                    37
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:19:24",
+                "kind": "UpdateImagens",
+                "nr_imagens": 4,
+                "pos": [
+                    6,
+                    37
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:19:33",
+                "kind": "UpdateImagens",
+                "nr_imagens": 5,
+                "pos": [
+                    6,
+                    37
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:19:38",
+                "kind": "UpdateImagens",
+                "nr_imagens": 5,
+                "pos": [
+                    6,
+                    37
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:19:43",
+                "kind": "UpdateImagens",
+                "nr_imagens": 5,
+                "pos": [
+                    6,
+                    37
+                ]
+            }
+        ],
+        "final_result": {
+            "timestamp": "06/12/2025 18:19:46",
+            "kind": "FinalImagens",
+            "total_fotos": 5,
+            "ficheiros_imagens": [
+                "M-RND-002_foto_1.png",
+                "M-RND-002_foto_2.png",
+                "M-RND-002_foto_3.png",
+                "M-RND-002_foto_4.png",
+                "M-RND-002_foto_5.png"
+            ]
+        },
+        "end_time": "06/12/2025 18:19:46"
+    },
+    "M-RND-003": {
+        "mission_id": "M-RND-003",
+        "rover_id": "R-11",
+        "type": "ColetaAmostras",
+        "status": "Completed",
+        "start_time": "06/12/2025-18:19:46",
+        "target_coords": [
+            25,
+            10
+        ],
+        "updates": [
+            {
+                "timestamp": "06/12/2025 18:19:51",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 1,
+                "pos": [
+                    25,
+                    10
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:19:56",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 3,
+                "pos": [
+                    25,
+                    10
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:20:01",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 10,
+                "pos": [
+                    25,
+                    10
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:20:06",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 14,
+                "pos": [
+                    25,
+                    10
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:20:11",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 17,
+                "pos": [
+                    25,
+                    10
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:20:16",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 22,
+                "pos": [
+                    25,
+                    10
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:20:21",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 25,
+                "pos": [
+                    25,
+                    10
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:20:26",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 30,
+                "pos": [
+                    25,
+                    10
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:20:31",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 33,
+                "pos": [
+                    25,
+                    10
+                ]
+            }
+        ],
+        "final_result": {
+            "timestamp": "06/12/2025 18:20:34",
+            "kind": "FinalAmostras",
+            "total_amostras": 34
+        },
+        "end_time": "06/12/2025 18:20:34"
+    },
+    "M-RND-004": {
+        "mission_id": "M-RND-004",
+        "rover_id": "R-12",
+        "type": "ColetaAmostras",
+        "status": "Completed",
+        "start_time": "06/12/2025-18:20:08",
+        "target_coords": [
+            14,
+            44
+        ],
+        "updates": [
+            {
+                "timestamp": "06/12/2025 18:20:13",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 0,
+                "pos": [
+                    14,
+                    44
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:20:18",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 2,
+                "pos": [
+                    14,
+                    44
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:20:23",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 7,
+                "pos": [
+                    14,
+                    44
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:20:28",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 10,
+                "pos": [
+                    14,
+                    44
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:20:33",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 15,
+                "pos": [
+                    14,
+                    44
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:20:38",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 19,
+                "pos": [
+                    14,
+                    44
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:20:43",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 25,
+                "pos": [
+                    14,
+                    44
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:20:48",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 28,
+                "pos": [
+                    14,
+                    44
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:20:53",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 30,
+                "pos": [
+                    14,
+                    44
+                ]
+            }
+        ],
+        "final_result": {
+            "timestamp": "06/12/2025 18:20:53",
+            "kind": "FinalAmostras",
+            "total_amostras": 30
+        },
+        "end_time": "06/12/2025 18:20:53"
+    },
+    "M-RND-005": {
+        "mission_id": "M-RND-005",
+        "rover_id": "R-11",
+        "type": "ColetaAmostras",
+        "status": "Completed",
+        "start_time": "06/12/2025-18:22:14",
+        "target_coords": [
+            22,
+            36
+        ],
+        "updates": [
+            {
+                "timestamp": "06/12/2025 18:22:19",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 0,
+                "pos": [
+                    22,
+                    36
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:22:24",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 1,
+                "pos": [
+                    22,
+                    36
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:22:29",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 4,
+                "pos": [
+                    22,
+                    36
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:22:34",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 6,
+                "pos": [
+                    22,
+                    36
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:22:39",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 12,
+                "pos": [
+                    22,
+                    36
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:22:44",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 14,
+                "pos": [
+                    22,
+                    36
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:22:49",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 17,
+                "pos": [
+                    22,
+                    36
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:22:54",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 20,
+                "pos": [
+                    22,
+                    36
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:22:59",
+                "kind": "UpdateAmostras",
+                "nr_amostras": 25,
+                "pos": [
+                    22,
+                    36
+                ]
+            }
+        ],
+        "final_result": {
+            "timestamp": "06/12/2025 18:22:59",
+            "kind": "FinalAmostras",
+            "total_amostras": 25
+        },
+        "end_time": "06/12/2025 18:22:59"
+    },
+    "M-RND-006": {
+        "mission_id": "M-RND-006",
+        "rover_id": "R-12",
+        "type": "CapturaImagens",
+        "status": "Active",
+        "start_time": "06/12/2025-18:22:33",
+        "target_coords": [
+            32,
+            1
+        ],
+        "updates": [
+            {
+                "timestamp": "06/12/2025 18:22:43",
+                "kind": "UpdateImagens",
+                "nr_imagens": 1,
+                "pos": [
+                    32,
+                    1
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:22:50",
+                "kind": "UpdateImagens",
+                "nr_imagens": 2,
+                "pos": [
+                    32,
+                    1
+                ]
+            },
+            {
+                "timestamp": "06/12/2025 18:22:56",
+                "kind": "UpdateImagens",
+                "nr_imagens": 3,
+                "pos": [
+                    32,
+                    1
+                ]
+            }
+        ],
+        "final_result": null
+    }
+}

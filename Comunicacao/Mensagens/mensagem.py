@@ -20,7 +20,6 @@ class Mensagem:
 
         print("\nPayload:", payload.__class__.__name__)
 
-        # listar atributos automaticamente
         for nome, valor in payload.__dict__.items():
             print(f"  {nome}: {valor}")
 

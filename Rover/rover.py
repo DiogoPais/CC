@@ -1,15 +1,13 @@
 import threading
-
-from mission_link import MissionLinkProtocol
-from mensagem import Mensagem
-from missons import *
+import sys
+from este.Comunicacao.MissionLink.mission_link import MissionLinkProtocol
+from este.Comunicacao.Mensagens.mensagem import Mensagem
+from este.Comunicacao.Mensagens.missons import *
 from estado_rovers import EstadoRover
-from telemetry_client import run_telemetria_loop
+from este.Comunicacao.Telemetria.telemetry_client import run_telemetria_loop
 import exec_missions
 import time
 
-rover_id = "R-12"
-ip = "10.0.1.10"
 porta = 8888
 tcp = 9000
 
@@ -25,7 +23,20 @@ def consumir_bateria_sempre(rover):
                 if chegou_posto:
                     rover.carregar()
 
-def main():
+
+def main(id_str):
+    rover_num = int(id_str)
+    rover_id = f"R-{rover_num}"
+
+    if rover_num == 12 or rover_num == 7:
+        ip = "10.0.1.10"
+
+    elif rover_num == 10 or rover_num == 11 or rover_num == 6:
+        ip = "10.0.2.10"
+
+    else:
+        ip = "10.0.4.10"
+
     rover = EstadoRover(rover_id, 1, 1)
     ml = MissionLinkProtocol(ip, porta)
 
@@ -54,4 +65,7 @@ def main():
                 exec_missions.exec_analise(missao, rover, ml)
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) < 2:
+        print("Usage: python rover.py <id>")
+    else:
+        main(sys.argv[1])

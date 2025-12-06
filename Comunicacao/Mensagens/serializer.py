@@ -1,5 +1,5 @@
 from mensagem import Mensagem
-from telemetria import Telemetria
+from este.Comunicacao.Telemetria.telemetria import Telemetria
 from missons import Missao, ColetaAmostras, CapturaImagens, AnaliseAmbiental
 from update import UpdateAmostras, UpdateImagens, UpdateAmbiental
 from final import FinalAmostras, FinalImagens, FinalAmbiental
@@ -343,3 +343,63 @@ def deserialize_telemetria(data):
     estado, offset = deserialize_str(data, offset)
 
     return Telemetria(rover_id, timestamp, (x, y), bateria, velocidade, temperatura, estado)
+
+
+def serialize_snapshot(telemetria_dict, mission_store_dict):
+    data = []
+
+    data.extend(int_to_bytes(len(telemetria_dict), 2))
+
+    for tele_obj in telemetria_dict.values():
+        t_bytes = serialize_telemetria(tele_obj)
+        data.extend(int_to_bytes(len(t_bytes), 2))
+        data.extend(t_bytes)
+    data.extend(int_to_bytes(len(mission_store_dict), 2))
+
+    for m_data in mission_store_dict.values():
+        data.extend(serialize_str(m_data.get("mission_id", "?")))
+        data.extend(serialize_str(m_data.get("rover_id", "?")))
+        data.extend(serialize_str(m_data.get("status", "?")))
+        data.extend(serialize_str(m_data.get("type", "?")))
+
+        n_updates = len(m_data.get("updates", []))
+        data.extend(int_to_bytes(n_updates, 2))
+
+    return bytes(data)
+
+
+def deserialize_snapshot(data):
+    if isinstance(data, bytes):
+        data = list(data)
+
+    offset = 0
+    snapshot = {"telemetry": {}, "missions": []}
+
+    n_rovers = bytes_to_int(data[offset:offset + 2])
+    offset += 2
+
+    for _ in range(n_rovers):
+        block_len = bytes_to_int(data[offset:offset + 2])
+        offset += 2
+        tele_bytes = data[offset:offset + block_len]
+        offset += block_len
+
+        t_obj = deserialize_telemetria(tele_bytes)
+        snapshot["telemetry"][t_obj.rover_id] = t_obj
+
+    n_missions = bytes_to_int(data[offset:offset + 2])
+    offset += 2
+
+    for _ in range(n_missions):
+        mid, offset = deserialize_str(data, offset)
+        rid, offset = deserialize_str(data, offset)
+        status, offset = deserialize_str(data, offset)
+        mtype, offset = deserialize_str(data, offset)
+        n_updates = bytes_to_int(data[offset:offset + 2])
+        offset += 2
+
+        snapshot["missions"].append({
+            "id": mid, "rover": rid, "status": status, "type": mtype, "updates": n_updates
+        })
+
+    return snapshot

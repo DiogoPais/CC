@@ -1,7 +1,7 @@
 import threading
 import math
 import time
-from telemetria import Telemetria
+from este.Comunicacao.Telemetria.telemetria import Telemetria
 
 class EstadoRover:
     def __init__(self, id, x, y):
