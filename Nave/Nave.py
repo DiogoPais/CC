@@ -4,6 +4,9 @@ import json
 import random
 import socket
 import struct
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
 from este.Comunicacao.MissionLink.mission_link import MissionLinkProtocol
 from este.Comunicacao.Mensagens.missons import ColetaAmostras, CapturaImagens, AnaliseAmbiental
 from este.Comunicacao.Mensagens.mensagem import Mensagem

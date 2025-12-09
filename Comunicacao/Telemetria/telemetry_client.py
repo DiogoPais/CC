@@ -1,5 +1,8 @@
 import socket
 import time
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')))
 from este.Rover.estado_rovers import EstadoRover
 from este.Comunicacao.Mensagens.serializer import serialize_telemetria
 

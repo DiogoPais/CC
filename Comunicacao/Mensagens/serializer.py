@@ -1,8 +1,11 @@
-from mensagem import Mensagem
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')))
+from este.Comunicacao.Mensagens.mensagem import Mensagem
 from este.Comunicacao.Telemetria.telemetria import Telemetria
-from missons import Missao, ColetaAmostras, CapturaImagens, AnaliseAmbiental
-from update import UpdateAmostras, UpdateImagens, UpdateAmbiental
-from final import FinalAmostras, FinalImagens, FinalAmbiental
+from este.Comunicacao.Mensagens.missons import Missao, ColetaAmostras, CapturaImagens, AnaliseAmbiental
+from este.Comunicacao.Mensagens.update import UpdateAmostras, UpdateImagens, UpdateAmbiental
+from este.Comunicacao.Mensagens.final import FinalAmostras, FinalImagens, FinalAmbiental
 
 
 

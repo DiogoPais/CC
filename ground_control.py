@@ -2,6 +2,10 @@ import socket
 import struct
 import time
 import threading
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 from este.Comunicacao.Mensagens.serializer import deserialize_snapshot
 
 NAVEMA_IP = "10.0.6.10"

@@ -1,6 +1,8 @@
 import json
-import os
 from typing import Dict, Any
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')))
 from este.Comunicacao.Mensagens.mensagem import Mensagem
 from este.Comunicacao.Mensagens.missons import ColetaAmostras, CapturaImagens, AnaliseAmbiental
 from este.Comunicacao.Mensagens.update import UpdateAmostras, UpdateImagens, UpdateAmbiental
