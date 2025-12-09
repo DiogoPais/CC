@@ -2,6 +2,7 @@ import socket
 import time
 import sys
 import os
+
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')))
 from este.Comunicacao.Mensagens.mensagem import Mensagem
 from este.Comunicacao.Mensagens.serializer import serialize_message, deserialize_message
@@ -9,8 +10,9 @@ from este.Comunicacao.Mensagens.serializer import serialize_message, deserialize
 timeout = 5
 buffer = 100000
 
+
 class MissionLinkProtocol:
-    def __init__ (self, ip, port, role="client"):
+    def __init__(self, ip, port, role="client"):
         self.socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         self.addr = (ip, port)
         if role == "server":
@@ -19,11 +21,14 @@ class MissionLinkProtocol:
             self.server_addr = (ip, port)
             self.socket.settimeout(timeout)
 
-    def send(self, mensagem, dest = None):
+    def send(self, mensagem, dest=None):
         target = dest if dest else self.server_addr
         mens = serialize_message(mensagem)
 
-        while True:
+        tentativas = 0
+        max_tentativas = 5
+
+        while tentativas < max_tentativas:
             try:
                 self.socket.sendto(mens, target)
                 self.socket.settimeout(timeout)
@@ -34,10 +39,13 @@ class MissionLinkProtocol:
                     return True
 
             except socket.timeout:
-                print("timeout")
+                tentativas += 1
+                print(f"[MissionLink] Timeout envio seq {mensagem.seq}. Tentativa {tentativas}/{max_tentativas}")
             except Exception as e:
+                print(f"[MissionLink] Erro crítico: {e}")
                 break
 
+        print(f"[MissionLink] Falha no envio seq {mensagem.seq} após {max_tentativas} tentativas.")
         return False
 
     def listen_packet(self):
@@ -55,12 +63,11 @@ class MissionLinkProtocol:
 
             return mensagem, addr
         except Exception as e:
-            print(f"Erro na rececao {e}")
             return None, None
 
-    def send_ack(self, seq, rover_id, addr):
+    def send_ack(self, seq_recebido, rover_id, addr):
         timestamp = time.strftime("%d/%m/%Y-%H:%M:%S")
-        ack_msg = Mensagem(tipo=4, rover_id=rover_id, seq=seq, timestamp=timestamp, payload=None)
+        ack_msg = Mensagem(tipo=4, rover_id=rover_id, seq=seq_recebido, timestamp=timestamp, payload=None)
         data = serialize_message(ack_msg)
         self.socket.sendto(data, addr)
 

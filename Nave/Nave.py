@@ -2,16 +2,16 @@ import threading
 import time
 import json
 import random
-import socket
-import struct
 import sys
 import os
+
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
 from este.Comunicacao.MissionLink.mission_link import MissionLinkProtocol
 from este.Comunicacao.Mensagens.missons import ColetaAmostras, CapturaImagens, AnaliseAmbiental
 from este.Comunicacao.Mensagens.mensagem import Mensagem
 from este.Comunicacao.Telemetria.telemetry_server import start_telemetry_server
-from este.Comunicacao.MissionLink.mission_store import register_mission_message, register_update_message, register_final_message, mission_state
+from este.Comunicacao.MissionLink.mission_store import register_mission_message, register_update_message, \
+    register_final_message, mission_state
 from este.Comunicacao.Mensagens.serializer import serialize_snapshot
 from este.Nave.api_server import configure_api, run_api
 
@@ -21,23 +21,31 @@ PORTA_TCP = 9000
 PORTA_GC = 5000
 
 telemetria_atual = {}
-
 fila_missoes = []
 contador_aleatorio = 1
+
+nave_seq = 0
+
+
+def get_nave_seq():
+    global nave_seq
+    nave_seq += 1
+    return nave_seq
+
 
 def carregar_missoes_locais():
     global fila_missoes
     try:
         with open("missoes_config.json", "r") as f:
             dados = json.load(f)
-        
+
         for m in dados:
             mid = m["id"]
             coords = tuple(m["coords"])
             tempo = m["tempo"]
             up_interval = m["update_interval"]
             tipo = m["tipo"]
-            param = m.get("parametro") 
+            param = m.get("parametro")
 
             if tipo == "coleta":
                 obj = ColetaAmostras(mid, coords, tempo, up_interval, param)
@@ -45,15 +53,16 @@ def carregar_missoes_locais():
                 obj = CapturaImagens(mid, coords, tempo, up_interval, int(param))
             elif tipo == "ambiental":
                 obj = AnaliseAmbiental(mid, coords, tempo, up_interval)
-            
+
             fila_missoes.append(obj)
-        
+
         print(f"[NAVE] {len(fila_missoes)} missões predefinidas carregadas.")
 
     except FileNotFoundError:
         print("[NAVE] 'missoes_config.json' não encontrado. A iniciar em modo 100% aleatório.")
     except Exception as e:
         print(f"[NAVE] Erro ao ler configuração: {e}")
+
 
 def gerar_missao_aleatoria(rover_id):
     global contador_aleatorio
@@ -66,7 +75,7 @@ def gerar_missao_aleatoria(rover_id):
     coords = (x, y)
 
     tempo = random.randint(30, 60)
-    update = 5  #segundos
+    update = 5  # segundos
 
     escolha = random.choice(["coleta", "fotos", "ambiental"])
 
@@ -82,11 +91,10 @@ def gerar_missao_aleatoria(rover_id):
         return AnaliseAmbiental(mid, coords, tempo, update)
 
 
-
 def main():
     carregar_missoes_locais()
 
-    t_tcp = threading.Thread(target=start_telemetry_server, args=(telemetria_atual ,IP_NAVE, PORTA_TCP))
+    t_tcp = threading.Thread(target=start_telemetry_server, args=(telemetria_atual, IP_NAVE, PORTA_TCP))
     t_tcp.daemon = True
     t_tcp.start()
 
@@ -107,8 +115,8 @@ def main():
             if msg:
                 rover_id = msg.rover_id
 
-                if msg.tipo == 3:
-                    print(f"[NAVE] Pedido de missão recebido de {rover_id}")
+                if msg.tipo == 3:  # Pedido de missão
+                    print(f"[NAVE] Pedido de missão recebido de {rover_id} (Seq Req: {msg.seq})")
 
                     if len(fila_missoes) > 0:
                         missao_atual = fila_missoes.pop(0)
@@ -117,18 +125,20 @@ def main():
                         missao_atual = gerar_missao_aleatoria(rover_id)
                         origem = "ALEATORIA"
 
-                    resposta = Mensagem(0, rover_id, msg.seq + 1, time.strftime("%d/%m/%Y-%H:%M:%S"), missao_atual)
+                    seq_envio = get_nave_seq()
+                    resposta = Mensagem(0, rover_id, seq_envio, time.strftime("%d/%m/%Y-%H:%M:%S"), missao_atual)
+
                     ml.send(resposta, addr)
-
                     register_mission_message(resposta)
-                    print(f"[NAVE] Missão {missao_atual.misson_id} ({origem}) atribuída a {rover_id}")
+                    print(
+                        f"[NAVE] Missão {missao_atual.misson_id} ({origem}) atribuída a {rover_id} (Seq Resp: {seq_envio})")
 
-                elif msg.tipo == 1:
-                    print(f"[NAVE] Update recebido de {rover_id}")
+                elif msg.tipo == 1:  # Update
+                    print(f"[NAVE] Update recebido de {rover_id} (Seq: {msg.seq})")
                     register_update_message(msg)
 
-                elif msg.tipo == 2:
-                    print(f"[NAVE] Conclusão recebida de {rover_id}")
+                elif msg.tipo == 2:  # Conclusão
+                    print(f"[NAVE] Conclusão recebida de {rover_id} (Seq: {msg.seq})")
                     register_final_message(msg)
 
             else:
@@ -139,6 +149,7 @@ def main():
             break
         except Exception as e:
             print(f"[NAVE] Erro no loop principal: {e}")
+
 
 if __name__ == "__main__":
     main()

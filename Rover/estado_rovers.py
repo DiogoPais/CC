@@ -1,6 +1,7 @@
 import threading
 import math
 import time
+# Ajusta o import conforme a tua estrutura de pastas, mantive o original
 from este.Comunicacao.Telemetria.telemetria import Telemetria
 
 class EstadoRover:
@@ -13,6 +14,12 @@ class EstadoRover:
         self.bateria = 100
         self.estado = "idle"
         self.lock = threading.Lock()
+        self.seq = 0
+
+    def next(self):
+        with self.lock:
+            self.seq += 1
+            return self.seq
 
     def consumir_bateria(self):
         with self.lock:
