@@ -56,7 +56,9 @@ def main(id_str):
             ml.send(pedido)
 
         msg_recebido, addr = ml.listen_packet()
-        if msg_recebido.tipo == 0:
+        if msg_recebido == None:
+            continue
+        elif msg_recebido.tipo == 0:
             missao = msg_recebido.payload
             rover.estado = missao.misson_id
             if isinstance(missao, ColetaAmostras):

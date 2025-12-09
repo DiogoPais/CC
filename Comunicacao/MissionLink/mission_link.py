@@ -6,8 +6,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '.
 from este.Comunicacao.Mensagens.mensagem import Mensagem
 from este.Comunicacao.Mensagens.serializer import serialize_message, deserialize_message
 
-timeout = 2
-max_retries = 3
+timeout = 5
 buffer = 100000
 
 class MissionLinkProtocol:
@@ -24,8 +23,7 @@ class MissionLinkProtocol:
         target = dest if dest else self.server_addr
         mens = serialize_message(mensagem)
 
-        attempt = 0
-        while attempt <= max_retries:
+        while True:
             try:
                 self.socket.sendto(mens, target)
                 self.socket.settimeout(timeout)
@@ -36,7 +34,7 @@ class MissionLinkProtocol:
                     return True
 
             except socket.timeout:
-                attempt += 1
+                print("timeout")
             except Exception as e:
                 break
 

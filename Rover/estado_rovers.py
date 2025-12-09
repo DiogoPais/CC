@@ -68,6 +68,9 @@ class EstadoRover:
         return False
 
     def carregar(self):
-        time.sleep(100)
-        self.bateria = 100
+        self.estado = "Carregar"
+        while self.bateria < 100:
+            time.sleep(1)
+            self.bateria += 1
         self.temperatura = 30
+        self.estado = "idle"

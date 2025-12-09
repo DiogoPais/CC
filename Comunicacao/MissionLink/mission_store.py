@@ -10,8 +10,11 @@ from este.Comunicacao.Mensagens.final import FinalAmostras, FinalImagens, FinalA
 
 mission_state: Dict[str, Dict[str, Any]] = {}
 
-DB_FILE = "../../Nave/historico_missoes.json"
-IMG_FOLDER = "imagens_recebidas"
+current_dir = os.path.dirname(os.path.abspath(__file__))
+
+DB_FILE = os.path.abspath(os.path.join(current_dir, '..', '..', 'Nave', 'historico_missoes.json'))
+
+IMG_FOLDER = os.path.abspath(os.path.join(current_dir, '..', '..', 'Nave', 'imagens_recebidas'))
 
 if not os.path.exists(IMG_FOLDER):
     os.makedirs(IMG_FOLDER)
@@ -20,7 +23,7 @@ def save_to_disk():
     try:
         with open(DB_FILE, 'w') as f:
             json.dump(mission_state, f, indent=4)
-        print(f"[STORE] Dados persistidos em {DB_FILE}")
+        print("[STORE] Dados persistidos em historico_missoes.json")
     except Exception as e:
         print(f"[STORE] Erro ao guardar JSON: {e}")
 

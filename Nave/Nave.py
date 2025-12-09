@@ -13,10 +13,12 @@ from este.Comunicacao.Mensagens.mensagem import Mensagem
 from este.Comunicacao.Telemetria.telemetry_server import start_telemetry_server
 from este.Comunicacao.MissionLink.mission_store import register_mission_message, register_update_message, register_final_message, mission_state
 from este.Comunicacao.Mensagens.serializer import serialize_snapshot
+from este.Nave.api_server import configure_api, run_api
 
 IP_NAVE = "0.0.0.0"
 PORTA_UDP = 8888
 PORTA_TCP = 9000
+PORTA_GC = 5000
 
 telemetria_atual = {}
 
@@ -80,33 +82,6 @@ def gerar_missao_aleatoria(rover_id):
         return AnaliseAmbiental(mid, coords, tempo, update)
 
 
-def ground_control_server():
-    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-
-    try:
-        server.bind((IP_NAVE, 8000))
-        server.listen(1)
-        print(f"[NAVE-GC] Servidor de Comando pronto na porta 8000...")
-
-        while True:
-            client, addr = server.accept()
-            print(f"[NAVE-GC] Ground Control conectado: {addr}")
-
-            try:
-                while True:
-                    payload = serialize_snapshot(telemetria_atual, mission_state)
-
-                    header = struct.pack('>I', len(payload))
-                    client.sendall(header + payload)
-
-                    time.sleep(1)
-            except Exception as e:
-                print(f"[NAVE-GC] Cliente desconectado: {e}")
-                client.close()
-
-    except Exception as e:
-        print(f"[NAVE-GC] Erro fatal: {e}")
 
 def main():
     carregar_missoes_locais()
@@ -115,9 +90,12 @@ def main():
     t_tcp.daemon = True
     t_tcp.start()
 
-    t_gc = threading.Thread(target=ground_control_server)
-    t_gc.daemon = True
-    t_gc.start()
+    configure_api(telemetria_atual, mission_state)
+
+    t_api = threading.Thread(target=run_api, args=(IP_NAVE, PORTA_GC))
+    t_api.daemon = True
+    t_api.start()
+    print(f"[NAVE-GC] API HTTP a correr na porta {PORTA_GC}...")
 
     ml = MissionLinkProtocol(IP_NAVE, PORTA_UDP, role='server')
     print(f"[NAVE] Sistema de Missão (UDP) a ouvir na porta {PORTA_UDP}...")
@@ -153,6 +131,8 @@ def main():
                     print(f"[NAVE] Conclusão recebida de {rover_id}")
                     register_final_message(msg)
 
+            else:
+                continue
         except KeyboardInterrupt:
             print("\nA desligar Nave...")
             ml.close()
