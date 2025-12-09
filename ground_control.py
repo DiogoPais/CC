@@ -105,9 +105,8 @@ def main():
     time.sleep(1)
 
     while True:
-        # Limpar ecrã se quiseres (opcional): print("\033c", end="")
         print("╔════════════════════════════════════╗")
-        print("║        GROUND CONTROL (Native)     ║")
+        print("║           GROUND CONTROL           ║")
         print("╠════════════════════════════════════╣")
         print("║  1 - Ver Estado dos Rovers         ║")
         print("║  2 - Ver Lista de Missões          ║")
