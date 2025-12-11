@@ -28,6 +28,7 @@ node n1 {
     interface-peer {eth1 n4}
     interface-peer {eth3 n8}
     interface-peer {eth2 n13}
+    services {OSPFv2 zebra DefaultRoute SSH}
 }
 
 node n3 {

@@ -128,10 +128,19 @@ def main():
                     seq_envio = get_nave_seq()
                     resposta = Mensagem(0, rover_id, seq_envio, time.strftime("%d/%m/%Y-%H:%M:%S"), missao_atual)
 
-                    ml.send(resposta, addr)
-                    register_mission_message(resposta)
-                    print(
-                        f"[NAVE] Missão {missao_atual.misson_id} ({origem}) atribuída a {rover_id} (Seq Resp: {seq_envio})")
+                    # Tenta enviar e só regista se tiver sucesso (True)
+                    if ml.send(resposta, addr):
+                        register_mission_message(resposta)
+                        print(f"[NAVE] Missão {missao_atual.misson_id} ({origem}) atribuída a {rover_id} (Seq Resp: {seq_envio})")
+                    
+                    else:
+                        # Se falhou, avisamos e tratamos
+                        print(f"[NAVE] ERRO CRÍTICO: Falha ao enviar missão {missao_atual.misson_id} para {rover_id}.")
+                        
+                        # Se a missão era da lista fixa, devolvemos à fila para tentar noutro pedido!
+                        if origem == "PREDEFINIDA":
+                            fila_missoes.insert(0, missao_atual)
+                            print("[NAVE] A missão foi devolvida ao início da fila.")
 
                 elif msg.tipo == 1:  # Update
                     print(f"[NAVE] Update recebido de {rover_id} (Seq: {msg.seq})")
