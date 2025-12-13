@@ -30,12 +30,19 @@ def exec_coleta(missao, rover, ml):
         if (time.time() - ultimo_update) >= missao.update_interval:
             up = UpdateAmostras(missao.misson_id, amostras, (rover.x, rover.y))
             msg = Mensagem(1, rover.id, rover.next(), time.strftime("%d/%m/%Y %H:%M:%S"), up)
-            ml.send(msg)
+            
+            if not ml.send(msg):
+                print(f"[EXEC] Falha crítica no update (Coleta). Abortando...")
+                return
+            
             ultimo_update = time.time()
 
     final = FinalAmostras(missao.misson_id, amostras)
     msg_final = Mensagem(2, rover.id, rover.next(), time.strftime("%d/%m/%Y %H:%M:%S"), final)
-    ml.send(msg_final)
+    
+    if not ml.send(msg_final):
+        print(f"[EXEC] Falha crítica no envio final (Coleta).")
+        return
 
     chegou_posto = False
     while not chegou_posto:
@@ -72,12 +79,20 @@ def exec_fotos(missao, rover, ml):
         if (time.time() - ultimo_update) >= missao.update_interval:
             up = UpdateImagens(missao.misson_id, fotos, (rover.x, rover.y))
             msg = Mensagem(1, rover.id, rover.next(), time.strftime("%d/%m/%Y %H:%M:%S"), up)
-            ml.send(msg)
+            
+            if not ml.send(msg):
+                print(f"[EXEC] Falha crítica no update (Fotos). Abortando...")
+                return
+            
             ultimo_update = time.time()
 
     final = FinalImagens(missao.misson_id, fotos_image)
     msg_final = Mensagem(2, rover.id, rover.next(), time.strftime("%d/%m/%Y %H:%M:%S"), final)
-    ml.send(msg_final)
+    
+    if not ml.send(msg_final):
+        print(f"[EXEC] Falha crítica no envio final (Fotos).")
+        return
+
     rover.estado = "idle"
 
 
@@ -129,11 +144,18 @@ def exec_analise(missao, rover, ml):
 
             up = UpdateAmbiental(missao.misson_id, temp, pre, hum, (rover.x, rover.y))
             msg = Mensagem(1, rover.id, rover.next(), time.strftime("%d/%m/%Y %H:%M:%S"), up)
-            ml.send(msg)
+            
+            if not ml.send(msg):
+                print(f"[EXEC] Falha crítica no update (Análise). Abortando...")
+                return
 
             ultimo_update = time.time()
 
     final = FinalAmbiental(missao.misson_id, temperatura, pressao, humidade)
     msg_final = Mensagem(2, rover.id, rover.next(), time.strftime("%d/%m/%Y %H:%M:%S"), final)
-    ml.send(msg_final)
+    
+    if not ml.send(msg_final):
+        print(f"[EXEC] Falha crítica no envio final (Análise).")
+        return
+    
     rover.estado = "idle"

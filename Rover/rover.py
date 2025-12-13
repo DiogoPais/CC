@@ -58,7 +58,10 @@ def main(id_str):
             seq_pedido = rover.next()
             print(f"[ROVER] A pedir missão... (Seq: {seq_pedido})")
             pedido = Mensagem(3, rover_id, seq_pedido, time.strftime("%d/%m/%Y %H:%M:%S"), None)
-            ml.send(pedido)
+            if not ml.send(pedido):
+                print("[ROVER] Falha ao pedir missão (Rede). Tentando novamente...")
+                time.sleep(2) 
+                continue
 
         msg_recebido, addr = ml.listen_packet()
 
@@ -77,7 +80,9 @@ def main(id_str):
                 exec_missions.exec_fotos(missao, rover, ml)
             elif isinstance(missao, AnaliseAmbiental):
                 exec_missions.exec_analise(missao, rover, ml)
-
+                
+            print(f"[ROVER] Missão {missao.misson_id} terminada. Voltando a idle.")
+            rover.estado = "idle"
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
